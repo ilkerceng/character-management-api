@@ -27,6 +27,7 @@ const config: runtime.GetPrismaClientConfig = {
       "fromEnvVar": null
     },
     "config": {
+      "moduleFormat": "cjs",
       "engineType": "library"
     },
     "binaryTargets": [
@@ -47,7 +48,6 @@ const config: runtime.GetPrismaClientConfig = {
     "db"
   ],
   "activeProvider": "sqlite",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -56,8 +56,8 @@ const config: runtime.GetPrismaClientConfig = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = env(\"DATABASE_URL\")\n}\n\nenum CharacterStatus {\n  ALIVE\n  DEAD\n  UNKNOWN\n}\n\nenum CharacterGender {\n  MALE\n  FEMALE\n  UNKNOWN\n}\n\nmodel Character {\n  id          String          @id @default(uuid())\n  image       String\n  name        String\n  status      CharacterStatus\n  gender      CharacterGender\n  description String\n}\n",
-  "inlineSchemaHash": "cf0282994bdc7eddfb0767f1ed5e7b028f4737e44186908ff1ddb006a0147ef0",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = env(\"DATABASE_URL\")\n}\n\nenum CharacterStatus {\n  ALIVE\n  DEAD\n  UNKNOWN\n}\n\nenum CharacterGender {\n  MALE\n  FEMALE\n  UNKNOWN\n}\n\nmodel Character {\n  id          String          @id @default(uuid())\n  image       String\n  name        String\n  status      CharacterStatus\n  gender      CharacterGender\n  description String\n}\n",
+  "inlineSchemaHash": "5ec792d37a1eecd450dde0a9d94ceb522692caa710555bb29c2cc347b9f2782d",
   "copyEngine": true,
   "runtimeDataModel": {
     "models": {},
